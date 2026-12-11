@@ -19,6 +19,20 @@ Dépôt de rendu. Un workflow par scanner dans `.github/workflows/` :
 | 6 | SAST Semgrep | `.github/workflows/semgrep.yml`, PR `feature/user-api` |
 | 8 | Moteur de triage P0 à P4 | `triage_engine.py`, `docs/triage_output.txt` |
 
+## Liens
+
+* Hub (workflows, triage, réponses) : https://github.com/Kiryn47/tp-devsecops
+* Partie 6, PR Semgrep rouge puis verte : https://github.com/Kiryn47/tp-devsecops/pull/1 (preuve des alertes : `docs/semgrep-pr-failure.txt` sur la branche `feature/user-api`)
+* Partie 5, copie neuve de `python-insecure-app` : https://github.com/Kiryn47/tp-trivy-sca, PR Trivy rouge (7 CVE `urllib3`) puis verte : https://github.com/Kiryn47/tp-trivy-sca/pull/1
+
+## Écarts par rapport aux énoncés
+
+* TruffleHog : l'action ajoute déjà `--fail`. Le `extra_args: --only-verified --fail` de l'énoncé échoue avec `flag 'fail' cannot be repeated`. Le workflow utilise donc `--only-verified`.
+* Les actions sont épinglées à un SHA de commit : Semgrep bloque les tags mutables (`github-actions-mutable-action-tag`), et `trivy-action@master` est remplacé par la dernière release.
+* Semgrep : `--sarif-output` à la place de `--sarif --output`, pour garder les alertes lisibles dans les logs. Les ids `nosemgrep` sont ceux des règles réellement déclenchées, car `python.lang.security.injection.os-system` n'existe plus dans le registre.
+* Trivy : `CVE-2021-33503` n'affecte pas `urllib3==1.26.5` (corrigée en 1.26.5). Elle est donc utilisée seulement pour montrer le format de `.trivyignore` (avec `exp:`). Les 7 CVE réelles sont corrigées par la mise à jour vers `urllib3==2.8.0`.
+* Partie 2 : aucun secret actif n'a été poussé sur GitHub. Le workflow TruffleHog est vert sur `main` et sur la PR.
+
 ## Limites assumées
 
 * Aucun PAT GitHub réel n'a été créé : GitHub n'expose pas d'API pour créer un PAT classic. Le lab de la partie 1 utilise un faux `ghp_…` aléatoire. TruffleHog le détecte (`unverified`) mais ne peut pas le vérifier : le résultat `verified = 0` est donc obtenu sans révocation. Pour obtenir le cas `Verified`, remplacer le faux jeton par un vrai PAT sans permission, puis le supprimer.
