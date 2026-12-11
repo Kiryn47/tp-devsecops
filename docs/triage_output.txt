@@ -1,0 +1,12 @@
+==================================================================================================================================
+🛡️  MOTEUR DE TRIAGE AUTOMATISÉ DEVSECOPS (SCA RISK ENGINE)
+==================================================================================================================================
+CVE              | PACKAGE                     | SCORE | PRIORITÉ | SLA             | ACTION INDUSTRIELLE
+----------------------------------------------------------------------------------------------------------------------------------
+CVE-2021-44228   | log4j-core@2.14.1           | 27    | 🚨 P0    | < 24 Heures     | Blocage pipeline immédiat, WAF virtuel ou patch d'extrême urgence.
+CVE-2022-22965   | spring-beans@5.3.17         | 12    | 🔥 P1    | 7 Jours         | Intégration obligatoire dans le sprint de dev en cours.
+CVE-2020-8203    | lodash@4.17.15              | 6     | ⚠️ P2    | 30 Jours        | Remédiation lors de la prochaine release majeure.
+CVE-2022-24999   | express@4.17.1              | 4     | 💤 P3    | 90 Jours        | Traitement lors d'un sprint d'assainissement de dette technique.
+CVE-2023-45857   | axios@1.5.0                 | 1     | ✅ P4    | Aucun (Clôturé) | Faux positif ou code non atteignable : ticket archivé avec justification.
+CVE-2023-35116   | jackson-databind@2.14.0     | 0     | ✅ P4    | Aucun (Clôturé) | Faux positif ou code non atteignable : ticket archivé avec justification.
+==================================================================================================================================

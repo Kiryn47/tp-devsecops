@@ -1,0 +1,19 @@
+🐷🔑🐷  TruffleHog. Unearth your secrets. 🐷🔑🐷
+
+2026-12-11T09:31:22+01:00	info-0	trufflehog	running source	{"source_name": "trufflehog - git", "source_type": "SOURCE_TYPE_GIT", "source_id": 1, "job_id": 1, "source_manager_worker_id": "7IPxK", "with_units": true}
+Found unverified result 🐷🔑❓
+Detector Type: Github
+Decoder Type: PLAIN
+Raw result: ghp_****FAKE-TOKEN****
+Rotation_guide: https://howtorotate.com/docs/tutorials/github/
+Version: 2
+Token_type: Personal Access Token (classic)
+Commit: 687d9c9316600af49bc7d37ad50490cdc885535a
+Email: TP DevSecOps <tp@example.com>
+File: .env
+Line: 1
+Repository: file://C:/Users/Toshi/Documents/tp-devsecops-labs/part1
+Repository_local_path: C:\Users\Toshi\AppData\Local\Temp\trufflehog-3596-3972900801
+Timestamp: 2026-12-11 08:31:21 +0000
+
+2026-12-11T09:31:22+01:00	info-0	trufflehog	finished scanning	{"chunks": 4, "bytes": 307, "verified_secrets": 0, "unverified_secrets": 1, "scan_duration": "406.0463ms", "trufflehog_version": "3.100.1", "verification_caching": {"Hits":0,"Misses":1,"HitsWasted":0,"AttemptsSaved":0,"VerificationTimeSpentMS":205}}
