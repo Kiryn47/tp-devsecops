@@ -26,8 +26,7 @@ jobs:
           semgrep scan \
             --config "p/default" \
             --config "p/owasp-top-ten" \
-            --sarif \
-            --output semgrep-results.sarif \
+            --sarif-output semgrep-results.sarif \
             --error
 
       - name: Upload SARIF report to GitHub Advanced Security
