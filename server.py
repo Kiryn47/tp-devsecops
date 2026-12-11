@@ -22,6 +22,7 @@ def ping_host():
     if not re.fullmatch(r"\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}", target or ""):
         abort(400, "Invalid IP address")
 
+    # nosemgrep: python.flask.security.injection.os-system-injection.os-system-injection, python.lang.security.dangerous-system-call.dangerous-system-call -- Justification AppSec: IPv4 regex whitelist applied above, exception reviewed by Security Champion
     os.system("ping -c 1 " + target)
     return "Ping triggered"
 
