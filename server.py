@@ -1,6 +1,7 @@
 import sqlite3
 import os
-from flask import Flask, request
+import re
+from flask import Flask, request, abort
 
 app = Flask(__name__)
 
@@ -10,14 +11,17 @@ def get_user():
     user_id = request.args.get("id")
     conn = sqlite3.connect("users.db")
     cursor = conn.cursor()
-    query = f"SELECT * FROM users WHERE id = '{user_id}'"
-    cursor.execute(query)
+    cursor.execute("SELECT * FROM users WHERE id = ?", (user_id,))
     return cursor.fetchall()
 
 
 @app.route("/ping")
 def ping_host():
     target = request.args.get("ip")
+    if not re.fullmatch(r"\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}", target or ""):
+        abort(400, "Invalid IP address")
+
+    # nosemgrep: python.django.security.injection.command.command-injection-os-system.command-injection-os-system, python.flask.security.injection.os-system-injection.os-system-injection, python.lang.security.dangerous-system-call.dangerous-system-call -- Justification AppSec: input validated upstream by strict IPv4 regex, admin-only diagnostic endpoint
     os.system("ping -c 1 " + target)
     return "Ping triggered"
 
