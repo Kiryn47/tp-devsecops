@@ -1,0 +1,18 @@
+│ 8 Code Findings │
+    server.py
+    ❯❱ python.django.security.injection.sql.sql-injection-using-db-cursor-execute.sql-injection-db-cursor-execute
+           10┆ user_id = request.args.get("id")
+           11┆ conn = sqlite3.connect("users.db")
+           12┆ cursor = conn.cursor()
+           13┆ query = f"SELECT * FROM users WHERE id = '{user_id}'"
+           14┆ cursor.execute(query)
+           13┆ query = f"SELECT * FROM users WHERE id = '{user_id}'"
+           13┆ query = f"SELECT * FROM users WHERE id = '{user_id}'"
+    ❯❱ python.lang.security.audit.formatted-sql-query.formatted-sql-query
+           14┆ cursor.execute(query)
+           14┆ cursor.execute(query)
+           20┆ target = request.args.get("ip")
+           21┆ os.system("ping -c 1 " + target)
+           21┆ os.system("ping -c 1 " + target)
+           21┆ os.system("ping -c 1 " + target)
+ • Findings: 8 (8 blocking)
