@@ -17,11 +17,11 @@ def get_user():
 
 @app.route("/ping")
 def ping_host():
+    # nosemgrep: python.django.security.injection.command.command-injection-os-system.command-injection-os-system -- Justification AppSec: input validated by strict IPv4 regex, admin-only diagnostic endpoint
     target = request.args.get("ip")
     if not re.fullmatch(r"\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}", target or ""):
         abort(400, "Invalid IP address")
 
-    # nosemgrep: python.django.security.injection.command.command-injection-os-system.command-injection-os-system, python.flask.security.injection.os-system-injection.os-system-injection, python.lang.security.dangerous-system-call.dangerous-system-call -- Justification AppSec: input validated upstream by strict IPv4 regex, admin-only diagnostic endpoint
     os.system("ping -c 1 " + target)
     return "Ping triggered"
 
