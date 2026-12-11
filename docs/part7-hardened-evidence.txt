@@ -1,0 +1,9 @@
+$ docker run --rm --entrypoint /bin/sh python-insecure-app:hardened
+docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "/bin/sh": stat /bin/sh: no such file or directory
+
+$ docker inspect --format={{.Config.User}} python-insecure-app:hardened
+nonroot:nonroot
+
+$ docker images python-insecure-app
+python-insecure-app:hardened 211MB
+python-insecure-app:vulnerable 1.91GB

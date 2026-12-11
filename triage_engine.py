@@ -24,15 +24,15 @@ EXPLOITABILITY_WEIGHTS = {
 }
 
 PRIORITIES = [
-    (18, "P0", "🚨 P0", "< 24 Heures",
+    (18, "P0", "P0", "< 24 Heures",
      "Blocage pipeline immédiat, WAF virtuel ou patch d'extrême urgence."),
-    (12, "P1", "🔥 P1", "7 Jours",
+    (12, "P1", "P1", "7 Jours",
      "Intégration obligatoire dans le sprint de dev en cours."),
-    (6, "P2", "⚠️ P2", "30 Jours",
+    (6, "P2", "P2", "30 Jours",
      "Remédiation lors de la prochaine release majeure."),
-    (2, "P3", "💤 P3", "90 Jours",
+    (2, "P3", "P3", "90 Jours",
      "Traitement lors d'un sprint d'assainissement de dette technique."),
-    (0, "P4", "✅ P4", "Aucun (Clôturé)",
+    (0, "P4", "P4", "Aucun (Clôturé)",
      "Faux positif ou code non atteignable : ticket archivé avec justification."),
 ]
 

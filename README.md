@@ -17,6 +17,7 @@ Dépôt de rendu. Un workflow par scanner dans `.github/workflows/` :
 | 3 | Purge d'historique `git-filter-repo` | `part3/run_part3.sh`, `docs/part3-scan-after.txt` |
 | 5 | SCA Trivy | `.github/workflows/trivy.yml` + fork `python-insecure-app` |
 | 6 | SAST Semgrep | `.github/workflows/semgrep.yml`, PR `feature/user-api` |
+| 7 | Durcissement Dockerfile + Trivy Image | repo `tp-trivy-sca`, PR #2, `docs/part7-hardened-evidence.txt` |
 | 8 | Moteur de triage P0 à P4 | `triage_engine.py`, `docs/triage_output.txt` |
 
 ## Liens
@@ -69,6 +70,24 @@ Rotation obligatoire et coffre-fort : stocker la nouvelle clé dans un gestionna
 1. Dans `/user` : Source = `request.args.get("id")` (variable `user_id`). Sink = `cursor.execute(query)`. Sans Sanitizer (requête paramétrée ou validation), `user_id` entre dans le texte SQL : `1' OR '1'='1` modifie la requête.
 2. Un fichier par scanner isole les échecs et les temps d'exécution, permet des droits et des déclencheurs propres, s'exécute en parallèle, se relance seul et reste lisible. Un `security.yml` séquentiel bloquerait tous les scanners derrière le premier échec, et l'historique serait difficile à lire.
 3. `nosemgrep` supprime une alerte sans corriger la cause. Sans audit (`semgrep --show-suppressed`), des exceptions injustifiées ou périmées s'accumulent. Un Security Champion valide la justification, la traçabilité et l'expiration.
+
+## Partie 7 — durcissement Docker
+
+PR : https://github.com/Kiryn47/tp-trivy-sca/pull/2 (rouge avec `Dockerfile.vulnerable`, verte avec `Dockerfile.hardened`).
+
+| | `vulnerable` (python:3.13) | `hardened` (multi-stage + distroless) |
+| --- | --- | --- |
+| Taille | 1,91 Go | 211 Mo |
+| Utilisateur | root (UID 0) | nonroot (UID 65532) |
+| Shell / curl / wget / gcc / nc | tous présents | aucun (`/bin/sh` introuvable) |
+| CVE HIGH + CRITICAL (tout) | 497 (OS 492 + Python 5) | 38 |
+| CVE HIGH + CRITICAL avec correctif (`--ignore-unfixed`) | 173 (OS 168 + Python 5) | 0 |
+
+Écart avec l'énoncé : le venv `/opt/venv` copié dans distroless a un `python3` cassé (lien vers `/usr/local`). Le Dockerfile installe donc avec `pip install --target=/opt/site-packages`, avec `PYTHONPATH` et le `/usr/bin/python3` de distroless. Le conteneur démarre (Uvicorn). `/` répond 500 aussi sur l'image vulnérable : le problème vient de l'application. `.dockerignore` excluait `*.txt`, d'où l'ajout de `!requirements.txt`.
+
+1. En root, une RCE donne un shell UID 0 dans le conteneur. L'attaquant peut installer des outils, modifier le système de fichiers, lire tous les secrets montés et utiliser les capabilities. Les namespaces ne sont qu'une barrière : une faille noyau, un socket Docker monté ou un conteneur privilégié permet de passer de root-conteneur à root-hôte. En non-root, il reste cantonné à un utilisateur sans droits.
+2. Sans shell ni `curl`/`wget`/`gcc`, l'attaquant ne peut ni télécharger un malware, ni compiler, ni enchaîner des commandes, ni installer de paquet. Il doit apporter ses propres binaires, ce qui est plus visible. Les SRE diagnostiquent par logs structurés, métriques Prometheus, traces, ou `kubectl debug` avec un conteneur éphémère (image de debug attachée au pod sans modifier l'image de prod).
+3. `trivy fs` ne voit que les manifestes du dépôt (dépendances Python). Seul `trivy image` voit les couches de l'image : paquets et bibliothèques de l'OS (Debian : 492 CVE ici), l'interpréteur Python, les binaires embarqués, les dépendances installées hors manifeste, les secrets laissés dans une couche et les erreurs de configuration du Dockerfile.
 
 ## Partie 8 — réponses
 
